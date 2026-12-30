@@ -94,12 +94,6 @@ jobs:
           rm -rf parquet
           python scripts/03_convert_to_parquet.py
 
-      - name: Upload to HuggingFace
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: |
-          python scripts/04_upload_to_huggingface.py
-
       - name: Upload manifest as artifact
         if: always()
         uses: actions/upload-artifact@v4
